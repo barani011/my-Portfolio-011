@@ -47,7 +47,6 @@
 
     <nav class="nav-menu">
         <a href="about.html#about" class="nav-btn">ABOUT</a>
-        <a href="about.html#services" class="nav-btn">SERVICE</a>
         <a href="projectinfo.html" class="nav-btn">WORKS</a>
         <a href="about.html#contact-form" class="nav-btn">CONTACT</a>
     </nav>
@@ -67,20 +66,18 @@
             <h2 class="section-title">My Works</h2>
 
             <div class="filter-container">
-                <button class="filter-pill active"
-                    onclick="filterWorks('all', this)">All</button>
 
                 <button class="filter-pill"
                     onclick="filterWorks('web', this)">Web Designs</button>
 
                 <button class="filter-pill"
-                    onclick="filterWorks('logo', this)">Logo Designs</button>
+                    onclick="filterWorks('logo', this)">Branding Designs</button>
             </div>
         </div>
 
         <!-- PROJECT GRID -->
         <div class="slider-container-relative">
-            <div class="slider-wrapper" id="workSlider">
+            <div class="work-masonry" id="workSlider">
 
                 <!-- WEBSITE PROJECTS -->
 
@@ -182,6 +179,42 @@
 
 
                 <!-- LOGO DESIGN PROJECTS -->
+                <div class="work-card" data-category="logo">
+    <div class="card-image white-bg">
+        <video
+            src="assets/logo design/Nuon.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata">
+        </video>
+    </div>
+</div>
+
+                 <div class="work-card" data-category="logo">
+                    <div class="card-image white-bg">
+                        <img src="assets/logo design/Flavologo.jpeg"
+                             alt="Flavo Logo">
+                    </div>
+                    <div class="card-info">
+                        <h3>Flavo</h3>
+                        <span>Logo Design · Freelance</span>
+                    </div>
+                </div>
+
+                 
+
+                <div class="work-card" data-category="logo">
+                    <div class="card-image white-bg">
+                        <img src="assets/logo design/Nerologo.png"
+                             alt="Nero Clothing Logo">
+                    </div>
+                    <div class="card-info">
+                        <h3>Nero Clothing</h3>
+                        <span>Logo Design · Freelance</span>
+                    </div>
+                </div>
 
                 <div class="work-card" data-category="logo">
                     <div class="card-image white-bg">
@@ -237,6 +270,19 @@
                         <span>Logo Design · Freelance</span>
                     </div>
                 </div>
+
+                <div class="work-card" data-category="logo">
+    <div class="card-image white-bg">
+        <video
+            src="assets/logo design/Flexorlogo.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata">
+        </video>
+    </div>
+</div>
 
                 <div class="work-card" data-category="logo">
                     <div class="card-image white-bg">
@@ -576,30 +622,27 @@ Excellent freelance service! Barani quickly understood our requirements and deli
 
     // 2. FILTER FUNCTION
     
+
 function filterWorks(category, btn) {
 
-    // Update active filter button
     document.querySelectorAll('.filter-pill').forEach(button => {
         button.classList.remove('active');
     });
 
     btn.classList.add('active');
 
-    // Filter project cards
-    const cards = document.querySelectorAll(
-        '#workSlider .work-card'
-    );
+    const cards = document.querySelectorAll('#workSlider .work-card');
 
     cards.forEach(card => {
         const cardCategory = card.dataset.category;
 
-        if (category === 'all' || cardCategory === category) {
-            card.style.display = 'flex';
-        } else {
-            card.style.display = 'none';
-        }
+        card.style.display =
+            category === 'all' || cardCategory === category
+                ? 'inline-block'
+                : 'none';
     });
 }
+
 
 </script>
     
